@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Causes - Cahier Personnel</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header img {
+            max-width: 120px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: #0061f2;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #d9534f;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        ul li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        ul li input[type="checkbox"] {
+            margin-right: 12px;
+        }
+
+        ul li input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+
+        ul li input[type="text"]:focus {
+            background-color: #e0f7fa;
+            border-color: #0061f2;
+            outline: none;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #f9f9f9;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        input:hover,
+        textarea:hover {
+            background-color: #f0f8ff;
+        }
+
+        /* New Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+          
+            
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        th {
+            background-color: #0061f2;
+            color: white;
+        }
+
+        tr:nth-child(even):hover {
+            background-color: #f1f8ff;
+        }
+
+        tr:hover td {
+            background-color: #b3e5fc;
+        }
+
+        tr:nth-child(even):nth-child(odd) {
+            transition: background-color 0.3s ease;
+        }
+
+        td input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+            transition: background-color 0.3s ease;
+        }
+
+        td input[type="text"]:focus {
+            background-color: #e0f7fa;
+            border-color: #0061f2;
+            outline: none;
+        }
+
+        /* Info box */
+        .info-box {
+            background-color: #eef5ff;
+            padding: 20px;
+            border-left: 5px solid #0061f2;
+            margin-top: 30px;
+        }
+
+        .info-box h4 {
+            font-size: 20px;
+            color: #0061f2;
+            margin-bottom: 15px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            list-style-type: disc;
+        }
+
+        .info-box ul li {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            header img {
+                max-width: 80px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="WhatsApp Image 2025-03-05 at 23.20.40.jpeg" alt="PIE Logo">
+            <h1>PREMIÈRE ANNÉE PHASE 2 : À LA DÉCOUVERTE DE SOI</h1>
+            <h2>CAHIER PERSONNEL DU STAGIAIRE</h2>
+        </header>
+
+        <section class="content">
+            <h3>LES CAUSES</h3>
+
+            <h4>Y a-t-il des causes qui te tiennent à cœur sur lesquelles tu veux contribuer ?</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text" placeholder="Cause 1"></li>
+                <li><input type="checkbox"> <input type="text" placeholder="Cause 2"></li>
+                <li><input type="checkbox"> <input type="text" placeholder="Cause 3"></li>
+            </ul>
+
+            <h4>Quelles sont les <span class="highlight">actions concrètes</span> que tu fais aujourd’hui qui prouvent que ces causes te tiennent à cœur ?</h4>
+            <table>
+                <tr>
+                    <th>La cause qui me tient à cœur</th>
+                    <th>Actions concrètes que je fais chaque jour/semaine</th>
+                    <th>Je lis des livres/articles sur le sujet</th>
+                    <th>Je suis au courant de l’actualité</th>
+                    <th>Je suis engagé(e) dans des groupes/associations</th>
+                </tr>
+                <tr>
+                    <td><input type="text" style="width: 100%;"></td>
+                    <td><input type="text"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+                <tr>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                    <td><input type="checkbox"></td>
+                </tr>
+            </table>
+
+            <h4>Si tu ne fais pas d’actions aujourd’hui, souhaiterais-tu t’engager dans une cause pour le mois prochain ?</h4>
+            <textarea rows="4"></textarea>
+
+            <div class="info-box">
+                <h4>Ce que nous apprenons</h4>
+                <p>Être engagé, ce ne sont pas des paroles, ce sont des actions concrètes sur le terrain.</p>
+                <p>Nous nous engageons quand :</p>
+                <ul>
+                    <li>Nous quittons la zone de la parole pour entrer dans l'action.</li>
+                    <li>Nous commençons à lire, nous documenter sur un sujet.</li>
+                    <li>Nous nous engageons sur le terrain avec des actions personnelles.</li>
+                    <li>Nous rejoignons des collectifs qui construisent sur des thématiques spécifiques.</li>
+                </ul>
+                <p><strong>Exemple :</strong> On peut dire "Je souhaite m’engager pour l’artisanat au Maroc". Mais si on ne lit pas sur l’artisanat, n’achète pas artisanal, ou ne connaît pas d’artisans, cela ne s’appelle pas de l’engagement.</p>
+            </div>
+
+        </section>
+    </div>
+</body>
+
+</html>

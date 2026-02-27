@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'Accueil Moderne avec Menu</title>
+    <!-- Liens Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Style personnalisé -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color:rgb(46, 191, 235);
+        }
+
+        /* Menu fixe en haut */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color:pink;
+        }
+
+        .navbar a {
+            color: white;
+            font-size: 1.1rem;
+            padding: 5px 8px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background-color: #3498db;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: url('https://via.placeholder.com/1600x900') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            color: #fff;
+            padding-top: 80px; /* espace pour le menu */
+            animation: fadeIn 2s ease-out;
+        }
+
+        .hero-text {
+            font-size: 3.5rem;
+            font-weight: bold;
+            animation: textAnim 2s ease-in-out;
+        }
+
+        .cta-btn {
+            margin-top: 20px;
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            color: #fff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .cta-btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+
+        /* Animation de fade-in pour l'entrée */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animation du texte de la section héro */
+        @keyframes textAnim {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-section {
+            padding: 50px 0;
+            background-color: #fff;
+            text-align: center;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .feature-card {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-img {
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .feature-card h5 {
+            margin-top: 20px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        /* Card Section */
+    .container {
+        margin-top: 40px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Ombre plus forte au survol */
+    }
+
+    .card img {
+        height: 200px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .card-body {
+        background-color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .card-text {
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    .card img {
+            height: 150px;
+        }
+        span{
+            color: blueviolet;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: pink;
+            color: #fff;
+            padding: 1px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">PIE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="acceuil.html">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cahier personnel.html">Cahier personnel</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="hero-section">
+        <div>
+            <div class="hero-text"> Programme d'Innovation Entrepreneuriale(PIE)</div>
+            <br>
+            <p> Booklet IKIGAI-Séance 3 :<span>Cahier personnel du STAGIAIRE</span> </p>
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-lg">
+                            <img src="ofppt.png" class="card-img-top" alt="Image de la carte">
+                            <div class="card-body">
+                                <p class="card-text">
+                                    Un cahier personnel dans le cadre du Projet d'Intégration de l'Entrepreneuriat (PIE) est un support individuel où l’apprenant consigne ses idées, réflexions et avancées tout au long de son parcours entrepreneurial. Il permet de suivre l’évolution du projet, d’analyser les défis rencontrés et de noter des stratégies d’amélioration..
+                                </p>
+                                <a href="cahier personnel.html" class="btn btn-primary">En savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+
+   
+  
+
+    
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 PIE. Tous droits réservés.</p>
+    </div>
+
+    <!-- Scripts Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

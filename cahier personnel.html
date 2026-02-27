@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartes avec effet de survol et bouton</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"> <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+/* Mise en place de la base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.card-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #f8d7b9; /* Couleur de fond inspirée du thème "pie" (douce et chaude) */
+  border-radius: 10px;
+  width: 280px;
+  height: 380px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding: 20px;
+  cursor: pointer;
+  opacity: 0; /* Initialement caché pour l'animation d'apparition */
+  animation: fadeIn 0.6s ease-out forwards; /* Animation d'apparition */
+}
+
+/* Animation pour l'apparition des cartes */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px); /* Légère élévation au début */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* Fin de l'élévation */
+  }
+}
+
+/* Animation d'élévation lors du survol */
+.card:hover {
+  transform: translateY(-10px); /* Légère montée */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #e76f51; /* Effet de changement de couleur au survol (couleur de tarte) */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border: 2px solid #333;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2; /* Pour que l'icône soit au-dessus du texte */
+}
+
+h2 i {
+  font-size: 24px;
+  color: #f4a261; /* Couleur de l'icône */
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+/* Animation sur les icônes */
+.card:hover h2 i {
+  transform: rotate(360deg); /* Rotation de l'icône au survol */
+  color: #fff; /* Changer la couleur de l'icône au survol */
+}
+
+/* Animation pour l'apparition du paragraphe avec effet de fondu */
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+p {
+  font-size: 14px;
+  color: #333;
+  margin-top: 10px;
+  line-height: 1.6;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0; /* Initialement caché */
+  animation: fadeInText 0.6s ease-out 0.3s forwards; /* Animation d'apparition du texte */
+}
+
+/* Bouton */
+.btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background-color: #f4a261; /* Couleur du bouton, qui rappelle la couleur de tarte */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none;
+  font-size: 14px;
+}
+
+.card:hover .btn {
+  display: block;
+}
+
+.card1-theme {
+  background-color: #f0a500; /* Tarte au citron (jaune doré) */
+}
+
+.card2-theme {
+  background-color: #f4a261; /* Tarte à la citrouille (orange) */
+}
+
+.card3-theme {
+  background-color: #e76f51; /* Tarte aux pommes (rouge-brun) */
+}
+.bar-container {
+  width: 100%;
+  height: 5px;
+  margin-top: 20px;
+  background-color: #f4a261; /* Couleur de la barre inspirée de la tarte */
+  animation: slideIn 1s ease-out; /* Animation pour faire apparaître la barre */
+}
+
+@keyframes slideIn {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%; /* La barre se déploie sur toute la largeur */
+  }
+}
+/* Mise en place de la base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+  height: 100vh;
+}
+
+/* Header - titre descriptif */
+.page-header {
+  text-align: center;
+  margin-bottom: 30px;
+  opacity: 0; /* Initialement caché */
+  transform: translateY(-20px); /* Positionnement pour l'animation */
+  animation: fadeInHeader 1s ease-out forwards; /* Animation pour faire apparaître le titre */
+}
+
+/* Animation du titre */
+@keyframes fadeInHeader {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: bold;
+  transition: transform 0.3s ease-in-out;
+}
+
+.page-header p {
+  font-size: 1.2rem;
+  color: #666;
+  font-weight: 300;
+  line-height: 1.5;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Animation au survol du titre */
+.page-header:hover h1 {
+  transform: scale(1.1); /* Agrandissement au survol */
+  color: #e76f51; /* Changer la couleur du titre lors du survol */
+}
+
+.page-header:hover p {
+  transform: scale(1.05); /* Légère agrandissement de la description */
+}
+
+/* Style des cartes */
+.card-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #f8d7b9;
+  border-radius: 10px;
+  width: 280px;
+  height: 380px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  padding: 20px;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background-color: #e76f51;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border: 2px solid #333;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+h2 i {
+  font-size: 24px;
+  color: #f4a261;
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.card:hover h2 i {
+  transform: rotate(360deg);
+  color: #fff;
+}
+
+p {
+  font-size: 14px;
+  color: #333;
+  margin-top: 10px;
+  line-height: 1.6;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  animation: fadeInText 0.6s ease-out 0.3s forwards;
+}
+
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background-color: #f4a261;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: none;
+  font-size: 14px;
+}
+
+.card:hover .btn {
+  display: block;
+}
+
+.bar-container {
+  width: 100%;
+  height: 5px;
+  margin-top: 20px;
+  background-color: #f4a261;
+  animation: slideIn 1s ease-out;
+}
+a{
+    text-decoration: none;
+}
+
+@keyframes slideIn {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+
+</style>
+<body>
+    <body>
+
+        <!-- Header stylisé avec animation et icônes significatives -->
+        <header class="page-header">
+          <h1>Bienvenue sur notre page de leadership</h1>
+          <p><i class="fas fa-handshake"></i> Découvrez comment aligner vos qualités, vos valeurs et vos causes pour devenir un leader inspirant et influent.</p>
+        </header>
+        <div class="card-container">
+            <a href="votrequalite (1).html">
+          <div class="card" id="card1">
+            <div class="card-content">
+              <h2><i class="fas fa-star"></i> Votre qualité</h2>
+              <p> Ces réflexions vous aident à mieux vous connaître, à définir vos valeurs et à aligner vos actions avec l’image et l’engagement que vous souhaitez incarner en tant que leader.</p>
+            </div>
+            <button class="btn" id="btn1" style="display:flex;">Aller à la page 1</button>
+          </div>
+        </a>
+          <a href="valeur.html">
+          <div class="card" id="card2">
+            <div class="card-content">
+              <h2><i class="fas fa-balance-scale"></i> Les valeurs</h2>
+              <p>Cette réflexion vous aide à identifier vos valeurs fondamentales, à comparer votre perception avec celle des autres et à comprendre comment elles influencent vos choix et votre leadership.</p>
+            </div>
+            <button class="btn" id="btn2" style="display:flex;">Aller à la page 2</button>
+          </div>
+        </a>
+        <a href="cause.html">
+          <div class="card" id="card3" >
+            <div class="card-content">
+              <h2><i class="fas fa-bullhorn"></i> Les causes</h2>
+              <p>Cette réflexion vous aide à prendre conscience des causes qui vous tiennent à cœur, à évaluer votre engagement actuel et à définir des actions concrètes pour contribuer de manière significative.</p>
+            </div>
+            <button class="btn" id="btn3" style="display:flex;">Aller à la page 3</button>
+          </div>
+        </a>
+        </div>
+      
+        <!-- Barre sous les cartes -->
+        <div class="bar-container">
+          <div class="bar"></div>
+        </div>
+      
+        <script src="script.js"></script>
+        
+      </body>
+  </body>
